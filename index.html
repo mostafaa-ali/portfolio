@@ -139,16 +139,28 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,42px);l
 .ext{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ext div{border:1px dashed var(--line2);border-radius:8px;padding:8px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
-.shots{display:flex;gap:12px;margin:0 0 22px;overflow-x:auto;padding-bottom:4px}
-.shots img{height:240px;width:auto;flex:none;border-radius:12px;border:1px solid var(--line2);background:#fff}
-.shots img.crop-m{aspect-ratio:311/674;object-fit:cover;object-position:left top}
-.shots img.crop-t{aspect-ratio:322/674;object-fit:cover;object-position:left top}
-.featured .shots{grid-column:1/-1;margin:4px 0 0}
-.featured .shots img{height:320px}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--green);margin-bottom:18px}
 .live:hover{text-decoration:underline}
 .job-meta h3 a:hover{color:var(--accent)}
-@media (max-width:760px){.shots img{height:190px}.featured .shots img{height:240px}}
+.gallery{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:18px;padding:44px 20px 28px;margin:0 0 22px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(340px 190px at 50% 100%,rgba(240,96,60,.16),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg));overflow:hidden}
+.featured .gallery{grid-column:1/-1;margin:4px 0 0;padding:56px 24px 36px;gap:24px}
+.gal-cap{position:absolute;top:14px;left:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.gallery img{cursor:zoom-in;transition:transform .35s ease}
+.store img{width:clamp(110px,17%,176px);height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.07);box-shadow:0 26px 50px -18px rgba(0,0,0,.75)}
+.store img:nth-of-type(even){transform:translateY(-18px)}
+.store img:hover{transform:translateY(-8px) scale(1.02)}
+.store img:nth-of-type(even):hover{transform:translateY(-26px) scale(1.02)}
+.phone{position:relative;flex:none;width:142px;padding:7px;border-radius:26px;background:#05070a;border:1px solid #2f3640;box-shadow:0 26px 50px -18px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.04);transition:transform .35s ease}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:40px;height:5px;border-radius:4px;background:#05070a;z-index:2}
+.phone img{display:block;width:100%;aspect-ratio:311/674;object-fit:cover;object-position:left top;border-radius:19px;background:#fff}
+.phone:nth-of-type(even){transform:translateY(-16px)}
+.phone:hover{transform:translateY(-6px)}
+.phone:nth-of-type(even):hover{transform:translateY(-22px)}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,10,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:90vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb img.cropped{height:86vh;width:auto;aspect-ratio:311/674;object-fit:cover;object-position:left top;background:#fff}
+@media (max-width:760px){.gallery{gap:12px;padding:40px 12px 22px}.phone{width:118px}.store{flex-wrap:wrap}.store img{width:42%}.store img:nth-of-type(even),.store img:nth-of-type(even):hover{transform:none}}
 .oss{margin-top:56px}
 .oss-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
 .oss-head h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
@@ -374,7 +386,7 @@ footer a:hover{color:var(--text)}
           <div class="arrow">↓</div>
           <div class="ext"><div>MySQL</div><div>Paymob</div><div>Firebase</div></div>
         </div>
-        <div class="shots"><img src="https://play-lh.googleusercontent.com/L9PaeBC0kvLQcvuIELZ8F12nh5rTD46ymRiEm7CV0wEEd3qLP5XDDmRYt9cBxyZ9kGyxPEWtPeMEZfnYGhpFTg=h640" alt="WeLyra app — cart" loading="lazy"><img src="https://play-lh.googleusercontent.com/Ck7djh9zCf-Zlj6dpJIMdVSSN-1cFupWdYf8wqUIxbQr0_3S-KyNYNAiMmBAg_89tczkUaE8fk2IhmG2HD-n=h640" alt="WeLyra app — products" loading="lazy"><img src="https://play-lh.googleusercontent.com/S-pwLz4swnTF4MeJjESZth2ty-Zs0XvrZKMQSr_9ywGl9tMw8lq9R8M-BUUlGFndrnEIcROev7Py27NiWX1C6g=h640" alt="WeLyra app — stores" loading="lazy"><img src="https://play-lh.googleusercontent.com/dSsedDC9i6iKI4_dTcbuE9s7jE_VrDDLf5PMII813XoMw77IA1K8IrayY5-yREGE_oJSaVsCIgD6zdveu5kFRQ=h640" alt="WeLyra app — categories" loading="lazy"></div>
+        <div class="gallery store"><span class="gal-cap">WeLyra · Google Play</span><img src="https://play-lh.googleusercontent.com/L9PaeBC0kvLQcvuIELZ8F12nh5rTD46ymRiEm7CV0wEEd3qLP5XDDmRYt9cBxyZ9kGyxPEWtPeMEZfnYGhpFTg=h640" alt="WeLyra app — cart" loading="lazy"><img src="https://play-lh.googleusercontent.com/Ck7djh9zCf-Zlj6dpJIMdVSSN-1cFupWdYf8wqUIxbQr0_3S-KyNYNAiMmBAg_89tczkUaE8fk2IhmG2HD-n=h640" alt="WeLyra app — products" loading="lazy"><img src="https://play-lh.googleusercontent.com/S-pwLz4swnTF4MeJjESZth2ty-Zs0XvrZKMQSr_9ywGl9tMw8lq9R8M-BUUlGFndrnEIcROev7Py27NiWX1C6g=h640" alt="WeLyra app — stores" loading="lazy"><img src="https://play-lh.googleusercontent.com/dSsedDC9i6iKI4_dTcbuE9s7jE_VrDDLf5PMII813XoMw77IA1K8IrayY5-yREGE_oJSaVsCIgD6zdveu5kFRQ=h640" alt="WeLyra app — categories" loading="lazy"></div>
       </article>
 
       <article class="card wide reveal">
@@ -400,7 +412,7 @@ footer a:hover{color:var(--text)}
         <h3>Maintenance &amp; asset lifecycle system</h3>
         <div class="problem"><span>Problem</span>No central tracking for equipment and service trucks.</div>
         <p class="desc">Tracks equipment state, schedules service tasks and manages a truck fleet, with a full audit history for every asset.</p>
-        <div class="shots"><img class="crop-m" src="assets/work/raito-maintenance-home.jpg" alt="Raito maintenance app — home" loading="lazy"><img class="crop-m" src="assets/work/raito-maintenance-request.jpg" alt="Raito maintenance app — maintenance request" loading="lazy"></div>
+        <div class="gallery"><span class="gal-cap">Raito · Maintenance app</span><div class="phone"><img src="assets/work/raito-maintenance-home.jpg" alt="Raito maintenance app — home" loading="lazy"></div><div class="phone"><img src="assets/work/raito-maintenance-request.jpg" alt="Raito maintenance app — maintenance request" loading="lazy"></div></div>
         <div class="feats"><span>Equipment tracking</span><span>Fleet</span><span>Lifecycle states</span><span>Audit trail</span></div>
         <div class="stack"><span>Laravel</span><span>MySQL</span><span>REST API</span></div>
       </article>
@@ -410,7 +422,7 @@ footer a:hover{color:var(--text)}
         <h3>Transportation &amp; logistics platform</h3>
         <div class="problem"><span>Problem</span>Fleet operations lacked real-time visibility.</div>
         <p class="desc">Backend for logistics operations: fleet tracking, driver assignment, routing logic and delivery status reporting for operations teams.</p>
-        <div class="shots"><img class="crop-t" src="assets/work/raito-transport-orders.jpg" alt="Raito transportation app — orders" loading="lazy"><img class="crop-t" src="assets/work/raito-transport-tracking.jpg" alt="Raito transportation app — trip tracking" loading="lazy"></div>
+        <div class="gallery"><span class="gal-cap">Raito · Transportation app</span><div class="phone"><img src="assets/work/raito-transport-orders.jpg" alt="Raito transportation app — orders" loading="lazy"></div><div class="phone"><img src="assets/work/raito-transport-tracking.jpg" alt="Raito transportation app — trip tracking" loading="lazy"></div></div>
         <div class="feats"><span>Fleet tracking</span><span>Driver assignment</span><span>Routing</span><span>Reporting</span></div>
         <div class="stack"><span>Laravel</span><span>Firebase</span><span>MySQL</span></div>
       </article>
@@ -505,8 +517,15 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="Screenshot preview"><img alt=""></div>
+
 <script>
 (function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(function(im){im.addEventListener('click',function(){li.src=im.src.split('=h640').join('=h1400');li.alt=im.alt;li.className=im.closest('.phone')?'cropped':'';lb.classList.add('open')})});
+  lb.addEventListener('click',function(){lb.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+
   var nav=document.getElementById('nav');
   function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
