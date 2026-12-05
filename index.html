@@ -141,6 +141,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,42px);l
 
 .shots{display:flex;gap:12px;margin:0 0 22px;overflow-x:auto;padding-bottom:4px}
 .shots img{height:240px;width:auto;flex:none;border-radius:12px;border:1px solid var(--line2);background:#fff}
+.shots img.crop-m{aspect-ratio:311/674;object-fit:cover;object-position:left top}
+.shots img.crop-t{aspect-ratio:322/674;object-fit:cover;object-position:left top}
 .featured .shots{grid-column:1/-1;margin:4px 0 0}
 .featured .shots img{height:320px}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--green);margin-bottom:18px}
@@ -398,7 +400,7 @@ footer a:hover{color:var(--text)}
         <h3>Maintenance &amp; asset lifecycle system</h3>
         <div class="problem"><span>Problem</span>No central tracking for equipment and service trucks.</div>
         <p class="desc">Tracks equipment state, schedules service tasks and manages a truck fleet, with a full audit history for every asset.</p>
-        <div class="shots"><img src="https://raitotec.com/img/mobile-app/maintenance/home.webp" alt="Raito maintenance app — home" loading="lazy"><img src="https://raitotec.com/img/mobile-app/maintenance/task-management.webp" alt="Raito maintenance app — task details" loading="lazy"></div>
+        <div class="shots"><img class="crop-m" src="assets/work/raito-maintenance-home.jpg" alt="Raito maintenance app — home" loading="lazy"><img class="crop-m" src="assets/work/raito-maintenance-request.jpg" alt="Raito maintenance app — maintenance request" loading="lazy"></div>
         <div class="feats"><span>Equipment tracking</span><span>Fleet</span><span>Lifecycle states</span><span>Audit trail</span></div>
         <div class="stack"><span>Laravel</span><span>MySQL</span><span>REST API</span></div>
       </article>
@@ -408,7 +410,7 @@ footer a:hover{color:var(--text)}
         <h3>Transportation &amp; logistics platform</h3>
         <div class="problem"><span>Problem</span>Fleet operations lacked real-time visibility.</div>
         <p class="desc">Backend for logistics operations: fleet tracking, driver assignment, routing logic and delivery status reporting for operations teams.</p>
-        <div class="shots"><img src="https://raitotec.com/img/mobile-app/transportation/hero-transport.webp" alt="Raito transportation app — orders" loading="lazy"><img src="https://raitotec.com/img/mobile-app/transportation/smart-tracking.webp" alt="Raito transportation app — trip tracking" loading="lazy"></div>
+        <div class="shots"><img class="crop-t" src="assets/work/raito-transport-orders.jpg" alt="Raito transportation app — orders" loading="lazy"><img class="crop-t" src="assets/work/raito-transport-tracking.jpg" alt="Raito transportation app — trip tracking" loading="lazy"></div>
         <div class="feats"><span>Fleet tracking</span><span>Driver assignment</span><span>Routing</span><span>Reporting</span></div>
         <div class="stack"><span>Laravel</span><span>Firebase</span><span>MySQL</span></div>
       </article>
