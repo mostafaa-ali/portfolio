@@ -117,6 +117,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,42px);l
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .card{position:relative;display:flex;flex-direction:column;padding:32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .25s,transform .25s}
 .card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.card.wide{grid-column:1/-1}
 .card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;background:linear-gradient(180deg,var(--surface2),var(--surface))}
 .num{font-family:var(--mono);font-size:12.5px;color:var(--dim);display:flex;gap:10px;align-items:center}
 .tag{color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px}
@@ -243,7 +244,7 @@ footer a:hover{color:var(--text)}
     <div>
       <div class="status"><span class="dot"></span>Available for backend roles &amp; freelance projects</div>
       <h1>Backend systems that hold up in <span class="accent">production.</span></h1>
-      <p class="lead">I'm <strong>Mostafa Ali</strong>, a backend engineer specializing in <strong>Laravel &amp; PHP</strong>. I build order platforms, payment flows, ERP and logistics backends — designed with clean architecture and tuned for performance.</p>
+      <p class="lead">I'm <strong>Mostafa Ali</strong>, a software engineer specializing in <strong>Laravel &amp; PHP</strong>. I build order platforms, payment flows, ERP and logistics backends — designed with clean architecture and tuned for performance.</p>
       <div class="ctas">
         <a href="#work" class="btn btn-primary">See my work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -269,8 +270,8 @@ footer a:hover{color:var(--text)}
   </div>
   <div class="wrap">
     <div class="facts reveal">
-      <div class="fact"><b>2+ yrs</b><span>Building Laravel backends</span></div>
-      <div class="fact"><b>4</b><span>Production systems shipped</span></div>
+      <div class="fact"><b>3+ yrs</b><span>Building Laravel backends</span></div>
+      <div class="fact"><b>5</b><span>Production systems shipped</span></div>
       <div class="fact"><b>Paymob</b><span>Auth · capture · void · refund</span></div>
       <div class="fact"><b>Riyadh</b><span>Open to on-site &amp; remote</span></div>
     </div>
@@ -284,7 +285,7 @@ footer a:hover{color:var(--text)}
       <h2>Engineered for scale, built around the business.</h2>
     </div>
     <div class="reveal">
-      <p>I'm a backend engineer with <strong>2+ years of experience</strong> designing and building systems for e-commerce, delivery, ERP, accounting and logistics.</p>
+      <p>I'm a software engineer with <strong>3+ years of experience</strong> designing and building systems for education, e-commerce, delivery, ERP, accounting and logistics.</p>
       <p>Most of my work sits where the logic gets hard: <strong>payment flows, order lifecycles, wallets and real-time updates</strong>. My approach is simple — understand the business problem deeply, then design a solution that still holds up when traffic and requirements grow.</p>
       <div class="pillars">
         <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h3>Performance</h3><p>Query optimization, indexing strategy and correct transaction boundaries.</p></div></div>
@@ -300,11 +301,19 @@ footer a:hover{color:var(--text)}
     <div class="head reveal">
       <div class="eyebrow">Experience</div>
       <h2>Where I've built things</h2>
-      <p class="sub">Hands-on backend engineering at product companies, solving real business problems.</p>
+      <p class="sub">Hands-on engineering at product companies and institutions, solving real business problems.</p>
     </div>
     <div class="timeline">
       <article class="job reveal">
-        <div class="job-meta"><div class="when">2025 — Present</div><h3>Welyra</h3><div class="role">Backend Engineer · Laravel</div></div>
+        <div class="job-meta"><div class="when">Present · Riyadh</div><h3><a href="https://rpi.edu.sa/" target="_blank" rel="noopener">Riyadh Polytechnic Institute</a></h3><div class="role">Software Engineer</div></div>
+        <ul>
+          <li>Building a <b>complete education management system</b> for the institute's students and trainers.</li>
+          <li>Covering the <b>full range of academic scenarios</b> end-to-end, so students and trainers handle all their work in one integrated platform.</li>
+          <li>Designing and implementing the system end-to-end — from business scenarios and data model to production-ready features.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="job-meta"><div class="when">2025</div><h3>Welyra</h3><div class="role">Backend Engineer · Laravel</div></div>
         <ul>
           <li>Engineered a full-cycle <b>order management system</b> — cart, scheduling, discount engine and vendor substitution — serving thousands of daily transactions.</li>
           <li>Integrated <b>Paymob</b> with authorization, capture, void and refund flows to reduce payment failures through safer fund handling.</li>
@@ -356,8 +365,17 @@ footer a:hover{color:var(--text)}
         </div>
       </article>
 
+      <article class="card wide reveal">
+        <div class="num"><span>02</span><span class="tag">Current</span></div>
+        <h3>Education management system — Riyadh Polytechnic Institute</h3>
+        <div class="problem"><span>Problem</span>Students and trainers needed one integrated platform covering every academic scenario.</div>
+        <p class="desc">A complete, production-grade education system built for the institute's students and trainers, handling the full range of academic workflows end-to-end in one place.</p>
+        <div class="feats"><span>Student portal</span><span>Trainer portal</span><span>Role-based access</span><span>End-to-end academic workflows</span></div>
+        <div class="stack"><span>Laravel</span><span>PHP</span><span>MySQL</span></div>
+      </article>
+
       <article class="card reveal">
-        <div class="num"><span>02</span></div>
+        <div class="num"><span>03</span></div>
         <h3>ERP &amp; accounting system</h3>
         <div class="problem"><span>Problem</span>Financial tracking was manual across multiple business units.</div>
         <p class="desc">Enterprise resource planning with inventory, a financial ledger and department-level role-based access, plus a reporting engine with access to archived data.</p>
@@ -366,7 +384,7 @@ footer a:hover{color:var(--text)}
       </article>
 
       <article class="card reveal">
-        <div class="num"><span>03</span></div>
+        <div class="num"><span>04</span></div>
         <h3>Maintenance &amp; asset lifecycle system</h3>
         <div class="problem"><span>Problem</span>No central tracking for equipment and service trucks.</div>
         <p class="desc">Tracks equipment state, schedules service tasks and manages a truck fleet, with a full audit history for every asset.</p>
@@ -375,7 +393,7 @@ footer a:hover{color:var(--text)}
       </article>
 
       <article class="card reveal">
-        <div class="num"><span>04</span></div>
+        <div class="num"><span>05</span></div>
         <h3>Transportation &amp; logistics platform</h3>
         <div class="problem"><span>Problem</span>Fleet operations lacked real-time visibility.</div>
         <p class="desc">Backend for logistics operations: fleet tracking, driver assignment, routing logic and delivery status reporting for operations teams.</p>
@@ -384,7 +402,7 @@ footer a:hover{color:var(--text)}
       </article>
 
       <article class="card reveal">
-        <div class="num"><span>05</span></div>
+        <div class="num"><span>06</span></div>
         <h3>Sales channels dashboard</h3>
         <div class="problem"><span>Problem</span>Orders from several sales channels had to land in one place with accurate stock.</div>
         <p class="desc">An admin dashboard with a webhook API that receives orders from external channels, validates them, creates order items and updates stock automatically.</p>
