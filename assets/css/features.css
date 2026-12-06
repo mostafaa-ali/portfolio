@@ -269,3 +269,8 @@ body{overflow-x:clip}
   .bot,.bulb,.eye,.mouth.talk,.zzz i,[data-mood="wave"] .arm,body.incident::before,.il-dot{animation:none!important}
   .bot3d,.eye i{transform:none!important}
 }
+
+/* ---------- Nav at medium widths ---------- */
+.logo{white-space:nowrap}
+@media (max-width:1100px){.links{gap:18px}}
+@media (max-width:1000px){.nav-tools .nav-cta{display:none}}
