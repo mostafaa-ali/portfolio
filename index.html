@@ -212,6 +212,95 @@ footer a:hover{color:var(--text)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.dot{animation:none}}
 
+/* ===== 3D HERO ===== */
+:root{--mx:0;--my:0}
+.floor-wrap{position:absolute;left:-60%;right:-60%;bottom:-38%;height:80%;transform:perspective(520px) rotateX(74deg);transform-origin:50% 0;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 75%);mask-image:linear-gradient(to top,#000 10%,transparent 75%)}
+.floor{position:absolute;inset:0;background-image:linear-gradient(rgba(240,96,60,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(240,96,60,.35) 1px,transparent 1px);background-size:64px 64px;animation:floor 1.4s linear infinite}
+@keyframes floor{to{background-position:0 64px}}
+.glow-orb{position:absolute;right:6%;top:12%;width:460px;height:460px;border-radius:50%;background:var(--accent);opacity:.1;filter:blur(120px);pointer-events:none}
+.name3d{font-size:clamp(52px,8.4vw,108px);line-height:.95;letter-spacing:-.045em;transform:perspective(900px) rotateX(calc(var(--my) * -8deg)) rotateY(calc(var(--mx) * 10deg));transition:transform .3s ease-out;text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--accent),3px 3px 0 #b84a22,4px 4px 0 #b84a22,5px 5px 0 #7a3016,6px 6px 0 #7a3016,10px 14px 24px rgba(0,0,0,.6)}
+.builds{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:22px;min-height:1.3em}
+.builds .word{color:var(--accent)}
+.caret{color:var(--accent);animation:caret 1s steps(1) infinite}@keyframes caret{50%{opacity:0}}
+.scene{position:relative;height:440px;perspective:1100px}
+.tilt{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;transform-style:preserve-3d;transform:rotateX(calc(var(--my) * -22deg)) rotateY(calc(var(--mx) * 28deg));transition:transform .3s ease-out}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg) rotateX(360deg)}}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;border-radius:14px;background:rgba(19,23,28,.9);border:1.5px solid var(--accent);box-shadow:inset 0 0 40px rgba(240,96,60,.14)}
+.face small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim)}
+.face b{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.bars{display:flex;gap:4px}.bars i{height:4px;border-radius:2px;background:var(--line2);width:10px}.bars i:first-child{width:36px;background:var(--accent)}.bars i:nth-child(2){width:18px}
+.f1{transform:translateZ(100px)}.f2{transform:rotateY(90deg) translateZ(100px)}.f3{transform:rotateY(180deg) translateZ(100px)}
+.f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
+.ring{position:absolute;left:-110px;top:-110px;width:420px;height:420px;border:1px dashed rgba(240,96,60,.35);border-radius:50%;transform-style:preserve-3d;animation:orbit 14s linear infinite}
+@keyframes orbit{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+.ring i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--text);box-shadow:0 0 12px var(--accent);transform:rotate(calc(var(--a) * 36deg)) translateX(210px)}
+.ring i:nth-child(3n+1){width:13px;height:13px;margin:-6.5px;border-radius:3px;background:var(--accent)}
+.chip{position:absolute;font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:8px;background:rgba(19,23,28,.85);border:1px solid var(--line2);color:var(--text);transform:translate(calc(var(--mx) * var(--d) * 1px),calc(var(--my) * var(--d) * 1px));transition:transform .25s ease-out}
+
+/* 3D architecture block */
+.arch{transform:perspective(1000px) rotateY(-10deg) rotateX(6deg);transform-style:preserve-3d;transition:transform .5s ease}
+.arch:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
+.arch .layer{transition:transform .45s ease,border-color .45s,background .45s,box-shadow .45s}
+.arch .layer.hl{transform:translateZ(34px);box-shadow:0 14px 34px -10px rgba(240,96,60,.45)}
+
+/* Skills marquee */
+.marquee{overflow:hidden;margin:-20px 0 48px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.track span{font-family:var(--display);font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;padding:0 32px;color:var(--text)}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--line2)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Section rail */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.rail a{display:block;width:8px;height:8px;border-radius:4px;background:var(--line2);transition:all .3s}
+.rail a.on{height:28px;background:var(--accent)}
+
+/* ===== BIT ===== */
+.bit{position:fixed;right:56px;bottom:28px;z-index:60;display:flex;align-items:flex-end;gap:14px;pointer-events:none}
+.bubble{pointer-events:auto;position:relative;width:290px;margin-bottom:70px;background:var(--text);color:#0b0d10;border-radius:16px;padding:13px 15px;font-family:var(--mono);font-size:12.5px;line-height:1.55;box-shadow:0 20px 40px -12px #000;transition:opacity .3s,transform .3s}
+.bubble b{color:#c2410c}
+.bubble::after{content:"";position:absolute;right:-7px;bottom:20px;width:14px;height:14px;background:var(--text);transform:rotate(45deg);border-radius:3px}
+.bubble.hide{opacity:0;transform:translateY(8px)}
+.bot{pointer-events:auto;position:relative;flex:none;width:104px;background:none;border:0;padding:0;cursor:pointer;animation:float 3s ease-in-out infinite}
+.bot:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:24px}
+@keyframes float{50%{transform:translateY(-10px)}}
+.bot.hop .bot-body{animation:hop .5s ease-out}
+@keyframes hop{30%{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(0) scale(1.08,.92)}}
+.antenna{display:block;margin:0 auto;width:4px;height:16px;background:var(--line2)}
+.bulb{display:block;margin:-24px auto 0;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.25}}
+.bot-body{display:block;margin-top:14px;width:104px;height:96px;border-radius:28px;background:var(--accent);padding:12px;box-shadow:inset -8px -10px 0 rgba(0,0,0,.22),inset 6px 6px 0 rgba(255,255,255,.18),0 20px 34px -12px rgba(0,0,0,.8)}
+.screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;border-radius:17px;background:#0d0d0f}
+.eyes{display:flex;gap:16px;align-items:center;height:24px}
+.eye{width:15px;height:20px;border-radius:8px;background:var(--text);display:flex;align-items:center;justify-content:center;transition:all .25s;animation:blink 4s infinite}
+.eye i{width:7px;height:7px;border-radius:50%;background:#0b0d10;transform:translate(calc(var(--mx) * 4px),calc(var(--my) * 5px));transition:transform .15s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mouth{width:20px;height:4px;border-radius:4px;background:var(--accent)}
+.mouth.talk{animation:talk .18s ease-in-out infinite}@keyframes talk{50%{height:12px}}
+.arm{position:absolute;right:-20px;top:58px;width:28px;height:11px;border-radius:6px;background:var(--accent);transform-origin:0 50%;opacity:0;transition:opacity .3s}
+[data-mood="wave"] .arm{opacity:1;animation:wave .7s ease-in-out infinite}@keyframes wave{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(20deg)}}
+[data-mood="excited"] .eye{width:18px;height:24px;border-radius:9px}
+[data-mood="excited"] .eye i{width:9px;height:9px;box-shadow:inset 2px 2px 0 #fff}
+[data-mood="thinking"] .eye{height:10px}[data-mood="thinking"] .eye i{transform:translate(3px,-2px)}
+[data-mood="curious"] .eye:first-child{height:12px}[data-mood="curious"] .eye:last-child{width:18px;height:24px}
+[data-mood="proud"] .eye,[data-mood="wave"] .eye{height:9px;border:3px solid var(--text);border-bottom:0;border-radius:10px 10px 0 0;background:none;animation:none}
+[data-mood="proud"] .eye i,[data-mood="wave"] .eye i{display:none}
+
+@media (max-width:960px){.scene{height:380px;margin-top:20px}.name3d{transform:none}}
+@media (max-width:760px){
+  .chip,.rail,.glow-orb{display:none}
+  .scene{height:320px;transform:scale(.8)}
+  .bit{right:14px;bottom:14px}
+  .bot{width:76px}.bot-body{width:76px;height:70px;border-radius:22px;padding:9px}.eyes{gap:12px}.eye{width:12px;height:16px}
+  .bubble{width:min(240px,calc(100vw - 120px));margin-bottom:50px;font-size:12px}
+  .bubble.mob-hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .floor,.cube,.ring,.track,.bot,.bulb,.eye,.mouth.talk,.caret,[data-mood="wave"] .arm{animation:none}
+  .name3d,.tilt,.chip,.eye i{transform:none!important}
+}
+
 /* RESPONSIVE */
 @media (max-width:960px){
   .hero .wrap.top,.about,.card.featured{grid-template-columns:1fr}
@@ -262,12 +351,14 @@ footer a:hover{color:var(--text)}
 </nav>
 
 <header class="hero" id="top">
-  <div class="grid-bg"></div>
+  <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
+  <div class="glow-orb" aria-hidden="true"></div>
   <div class="wrap top">
     <div>
       <div class="status"><span class="dot"></span>Available for backend roles &amp; freelance projects</div>
-      <h1>Backend systems that hold up in <span class="accent">production.</span></h1>
-      <p class="lead">I'm <strong>Mostafa Ali</strong>, a software engineer specializing in <strong>Laravel &amp; PHP</strong>. I build order platforms, payment flows, ERP and logistics backends — designed with clean architecture and tuned for performance.</p>
+      <h1 class="name3d">Mostafa Ali<span class="accent">.</span></h1>
+      <p class="builds">I build <span class="word" id="word">payment flows</span><span class="caret" aria-hidden="true">_</span></p>
+      <p class="lead">Backend systems that hold up in <strong>production</strong>. I'm a software engineer specializing in <strong>Laravel &amp; PHP</strong> — order platforms, payment flows, ERP and logistics backends, designed with clean architecture and tuned for performance.</p>
       <div class="ctas">
         <a href="#work" class="btn btn-primary">See my work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -276,20 +367,23 @@ footer a:hover{color:var(--text)}
         <a href="https://github.com/mostafaa-ali" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
       </div>
     </div>
-    <div class="terminal reveal" aria-hidden="true">
-      <div class="term-top"><i></i><i></i><i></i><span>app/Services/OrderService.php</span></div>
-      <div class="term-body">
-<span class="k">public function</span> <span class="p">checkout</span>(Cart $cart): Order<br>
-{<br>
-&nbsp;&nbsp;<span class="k">return</span> DB::transaction(<span class="k">fn</span>() =&gt; {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;$order = $this-&gt;orders-&gt;<span class="p">create</span>($cart);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;payments-&gt;<span class="p">authorize</span>($order);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="p">event</span>(<span class="k">new</span> OrderPlaced($order));<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">return</span> $order;<br>
-&nbsp;&nbsp;});<br>
-}<br>
-<span class="c">// authorize now, capture on delivery</span>
+    <div class="scene" aria-hidden="true">
+      <div class="tilt">
+        <div class="ring"><i style="--a:0"></i><i style="--a:1"></i><i style="--a:2"></i><i style="--a:3"></i><i style="--a:4"></i><i style="--a:5"></i><i style="--a:6"></i><i style="--a:7"></i><i style="--a:8"></i><i style="--a:9"></i></div>
+        <div class="cube">
+          <div class="face f1"><small>FRAMEWORK</small><b>Laravel</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="face f2"><small>DATABASE</small><b>MySQL</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="face f3"><small>CACHE</small><b>Redis</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="face f4"><small>PAYMENTS</small><b>Paymob</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="face f5"><small>REALTIME</small><b>Pusher</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="face f6"><small>ADMIN</small><b>Filament</b><span class="bars"><i></i><i></i><i></i></span></div>
+        </div>
       </div>
+      <span class="chip" style="--d:30;left:2%;top:6%">Laravel</span>
+      <span class="chip" style="--d:12;right:0;top:2%">Paymob</span>
+      <span class="chip" style="--d:20;right:-2%;top:44%">Redis</span>
+      <span class="chip" style="--d:34;right:6%;bottom:4%">MySQL</span>
+      <span class="chip" style="--d:16;left:0;bottom:12%">Queues</span>
     </div>
   </div>
   <div class="wrap">
@@ -486,6 +580,9 @@ footer a:hover{color:var(--text)}
       <div class="eyebrow">Skills</div>
       <h2>Technical stack</h2>
     </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Redis</span><span>Paymob</span><span>Pusher</span><span>Filament</span><span>Firebase</span><span>Livewire</span><span>SQL Server</span><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Redis</span><span>Paymob</span><span>Pusher</span><span>Filament</span><span>Firebase</span><span>Livewire</span><span>SQL Server</span></div></div>
+  <div class="wrap">
     <div class="skills">
       <div class="sk reveal"><h3>Backend</h3><ul><li>PHP</li><li>Laravel</li><li>REST API design</li><li>Livewire</li><li>Filament</li></ul></div>
       <div class="sk reveal"><h3>Data</h3><ul><li>MySQL</li><li>SQL Server</li><li>Redis</li><li>Query optimization</li></ul></div>
@@ -522,6 +619,18 @@ footer a:hover{color:var(--text)}
 
 <div class="lb" id="lb" role="dialog" aria-label="Screenshot preview"><img alt=""></div>
 
+<nav class="rail" aria-label="Sections">
+  <a href="#top" aria-label="Top"></a><a href="#about" aria-label="About"></a><a href="#experience" aria-label="Experience"></a><a href="#work" aria-label="Work"></a><a href="#approach" aria-label="Approach"></a><a href="#skills" aria-label="Skills"></a><a href="#contact" aria-label="Contact"></a>
+</nav>
+
+<div class="bit" id="bit" data-mood="happy">
+  <div class="bubble" id="bubble" aria-hidden="true"><b>Bit:</b> <span id="said"></span><span class="caret">▍</span></div>
+  <button class="bot" id="bot" type="button" aria-label="Talk to Bit, the site's backend mascot">
+    <span class="antenna"></span><span class="bulb"></span><span class="arm"></span>
+    <span class="bot-body"><span class="screen"><span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="mouth" id="mouth"></span></span></span>
+  </button>
+</div>
+
 <script>
 (function(){
   var lb=document.getElementById('lb'),li=lb.querySelector('img');
@@ -544,6 +653,76 @@ footer a:hover{color:var(--text)}
   } else { els.forEach(function(el){el.classList.add('in')}); }
 
   document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobileQ=window.matchMedia('(max-width: 760px)');
+  var root=document.documentElement;
+
+  /* Mouse → CSS vars (3D tilt, parallax chips, Bit's eyes) */
+  if(!reduce){
+    var raf=0,mx=0,my=0;
+    window.addEventListener('mousemove',function(e){
+      mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;
+      if(!raf)raf=requestAnimationFrame(function(){root.style.setProperty('--mx',mx.toFixed(3));root.style.setProperty('--my',my.toFixed(3));raf=0});
+    },{passive:true});
+  }
+
+  /* "I build ___" typing loop */
+  var words=['payment flows','order lifecycles','wallets & ledgers','real-time tracking','APIs that scale','ERP backends'];
+  var wordEl=document.getElementById('word'),wi=0,wc=words[0].length,wdir=-1,wpause=40;
+  if(!reduce){setInterval(function(){
+    if(wpause>0){wpause--;return}
+    wc+=wdir;
+    if(wc<=0){wdir=1;wi=(wi+1)%words.length;wpause=4}
+    else if(wc>=words[wi].length){wdir=-1;wpause=40}
+    wordEl.textContent=words[wi].slice(0,Math.max(wc,0));
+  },60)}
+
+  /* Featured architecture: request travels through the layers */
+  var layers=document.querySelectorAll('.arch .layer'),li2=1;
+  if(layers.length&&!reduce){setInterval(function(){layers.forEach(function(l,i){l.classList.toggle('hl',i===li2)});li2=(li2+1)%layers.length},1600)}
+
+  /* Bit — the mascot */
+  var talk={
+    top:['Hey, I\'m Bit — Mostafa\'s backend buddy. Scroll, I\'ll show you around.','I live on his server. The rent is cheap.'],
+    about:['3 years where the logic gets hard: payments, orders, wallets, real-time.','He reads the business problem first. Then the code.'],
+    experience:['Riyadh Polytechnic now. WeLyra and Raito Tech before that.','Thousands of daily transactions at WeLyra. I counted.'],
+    work:['WeLyra: authorize first, capture only what\'s delivered. No stuck money.','Click the screenshots — they zoom!'],
+    approach:['Controllers stay skinny. Services do the thinking.','Indexes, eager loading, transactions — so the numbers add up.'],
+    skills:['Laravel is my favorite roommate.','Redis keeps me fast. Queues keep me calm.'],
+    contact:['That orange button? Click it.','I\'ll personally make sure the email gets delivered.']
+  };
+  var moods={top:'happy',about:'curious',experience:'proud',work:'excited',approach:'thinking',skills:'proud',contact:'wave'};
+  var bit=document.getElementById('bit'),bot=document.getElementById('bot'),bubble=document.getElementById('bubble'),said=document.getElementById('said'),mouth=document.getElementById('mouth');
+  var sec='top',alt=0,ch=0,wait=0,shown=!mobileQ.matches;
+  if(!shown)bubble.classList.add('mob-hide');
+  function say(s,a){sec=s;alt=a;ch=reduce?talk[s][a].length:0;wait=0;bit.setAttribute('data-mood',moods[s]);if(reduce)said.textContent=talk[s][a]}
+  setInterval(function(){
+    var line=talk[sec][alt];
+    if(ch<line.length){ch++;said.textContent=line.slice(0,ch);mouth.classList.add('talk')}
+    else{mouth.classList.remove('talk');if(++wait>120){
+      if(mobileQ.matches){bubble.classList.add('mob-hide')}
+      else{say(sec,(alt+1)%2)}
+    }}
+  },34);
+  bot.addEventListener('click',function(){
+    bubble.classList.remove('mob-hide');
+    bot.classList.remove('hop');void bot.offsetWidth;bot.classList.add('hop');
+    say(sec,(alt+1)%2);
+  });
+
+  /* Which section is in view → Bit's lines + rail */
+  var rail=document.querySelectorAll('.rail a');
+  var watched=['top','about','experience','work','approach','skills','contact'].map(function(id){return document.getElementById(id)});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(entries){entries.forEach(function(e){
+      if(!e.isIntersecting)return;var id=e.target.id;
+      rail.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+      if(id!==sec){say(id,0);if(mobileQ.matches)bubble.classList.remove('mob-hide')}
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    watched.forEach(function(el){if(el)so.observe(el)});
+  }
+  say('top',0);
 })();
 </script>
 </body>
